@@ -1,0 +1,61 @@
+{% extends 'library_app/base.html' %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+<h2>Transactions</h2>
+
+<h3>Issue a Book</h3>
+<form method="POST" action="{% url 'issue_book' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Member</label>
+        <select name="member_id" class="form-select">
+            {% for m in members %}
+            <option value="{{ m.id }}">{{ m.name }} — Debt: ₹{{ m.outstanding_debt }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Book</label>
+        <select name="book_id" class="form-select">
+            {% for b in books %}
+            <option value="{{ b.id }}">{{ b.title }} ({{ b.stock }} in stock)</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Issue Book</button>
+</form>
+
+<hr>
+
+<h3>All Transactions</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Issued On</th>
+            <th>Returned On</th>
+            <th>Rent Fee</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tx %}
+        <tr>
+            <td>{{ t.book.title }}</td>
+            <td>{{ t.member.name }}</td>
+            <td>{{ t.issue_date }}</td>
+            <td>{{ t.return_date|default:"Not returned" }}</td>
+            <td>₹{{ t.rent_fee|default:"0.00" }}</td>
+            <td>
+                {% if not t.return_date %}
+                <a href="{% url 'return_book' t.id %}" class="btn btn‑sm btn‑success">Return</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

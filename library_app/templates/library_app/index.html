@@ -1,0 +1,13 @@
+<!-- library_app/templates/library_app/index.html -->
+{% extends 'library_app/base.html' %}
+
+{% block title %}Library Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome to the Library Dashboard</h1>
+
+<p>Total Books: {{ total_books }}</p>
+<p>Total Members: {{ total_members }}</p>
+<p>Books Currently Issued: {{ issued_books }}</p>
+<p>Per Book Fee: {{50}}</p>
+{% endblock %}
